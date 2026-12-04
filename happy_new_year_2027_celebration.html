@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 ✨ ສະບາຍດີປີໃໝ່ 2027</title>
+
+  <!-- Google Fonts: Noto Sans Lao & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --gold: #ffd700;
+      --pink: #ff4d94;
+      --cyan: #00f2fe;
+      --purple: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Noto Sans Lao', 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #1b1035 0%, #0d0821 50%, #05030f 100%);
+      color: #ffffff;
+    }
+
+    /* Fullscreen Fireworks & Particle Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Background Floating Orbs & Twinkling Stars */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -40px) scale(1.15); }
+      100% { transform: translate(-25px, 25px) scale(0.95); }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 25px rgba(255, 255, 255, 0.06);
+    }
+
+    /* Stage Transitions */
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.94) translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.7s;
+    }
+
+    .stage.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Circular Progress Ring */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.1s linear;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Shimmer Gradient Text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #ffd700, #ff6ec7, #00f2fe, #ffd700);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerFlow 3.5s linear infinite;
+    }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
+    }
+
+    /* Floating Animation */
+    .float-slow {
+      animation: floatGentle 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Bounce & Pulse Button */
+    .btn-glow {
+      background: linear-gradient(135deg, #ff4d94 0%, #ff9900 50%, #ffd700 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite, pulseScale 2s infinite;
+      box-shadow: 0 0 25px rgba(255, 77, 148, 0.65), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-glow:active {
+      transform: scale(0.94);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #a855f7 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+      box-shadow: 0 0 22px rgba(0, 242, 254, 0.55), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, opacity 0.5s ease;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-next:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Gift Box Wiggle */
+    .gift-wiggle {
+      display: inline-block;
+      animation: wiggle 1.4s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.1); }
+      40% { transform: rotate(10deg) scale(1.1); }
+      60% { transform: rotate(-6deg) scale(1.05); }
+      80% { transform: rotate(6deg) scale(1.05); }
+    }
+
+    /* Typewriter Blinking Cursor */
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 3px;
+      color: #ffd700;
+      font-weight: 700;
+      animation: blinkCursor 0.75s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Pop-in Bounce */
+    .pop-in {
+      animation: popIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Floating Emoji Confetti in Background */
+    .floating-emoji {
+      position: fixed;
+      bottom: -50px;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 4;
+      animation: riseUp linear forwards;
+      opacity: 0.85;
+    }
+
+    @keyframes riseUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(360deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Tenor GIF Frame */
+    .gif-frame {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 2px solid rgba(255, 215, 0, 0.45);
+      box-shadow: 0 12px 32px rgba(255, 77, 148, 0.35), 0 0 20px rgba(0, 242, 254, 0.25);
+      background: rgba(15, 10, 35, 0.65);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glowing Orbs -->
+  <div class="bg-orb w-72 h-72 bg-pink-600 top-6 -left-16"></div>
+  <div class="bg-orb w-80 h-80 bg-purple-600 bottom-10 -right-20" style="animation-delay: -4s;"></div>
+  <div class="bg-orb w-64 h-64 bg-cyan-500 top-1/2 left-1/3" style="animation-delay: -8s;"></div>
+
+  <!-- Interactive Fireworks & Sparks Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Music Control Floating Button (Visible after opening) -->
+  <button id="music-toggle" onclick="toggleMusic()" aria-label="Toggle Music"
+    class="hidden fixed top-4 right-4 z-30 glass-card px-3.5 py-2 rounded-full text-sm font-semibold flex items-center gap-2 text-yellow-300 hover:scale-105 transition cursor-pointer">
+    <span id="music-icon">🔊</span>
+    <span id="music-label" class="text-xs">ເປີດສຽງ</span>
+    <audio id="bg-music" src="snaptik_7589927647841422612_v3.mp3" loop preload="auto"></audio>
+  </button>
+
+  <!-- =========================================================
+       STAGE 1: LOADING SCREEN (1% -> 100%)
+       ========================================================= -->
+  <section id="stage-loading" class="stage active">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-8 text-center relative overflow-hidden">
+      <!-- Decorative Top Sparkles -->
+      <div class="tenor-gif-embed" data-postid="9524190766372298179" data-share-method="host" data-aspect-ratio="2" data-width="100%"><a href="https://tenor.com/view/happy-new-year-season%27s-greetings-happy-holidays-text-black-gif-9524190766372298179">Happy New Year Season&#39;S Greetings Sticker</a>from <a href="https://tenor.com/search/happy+new+year-stickers">Happy New Year Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+      <h2 class="text-xl sm:text-2xl font-bold shimmer-text mb-2" style="font-family: 'Poppins', 'Noto Sans Lao', sans-serif;">
+        
+      </h2>
+      <p id="loading-status" class="text-sm text-purple-200 mb-6 min-h-[1.5rem]">
+        ກຳລັງກຽມຄວາມພ້ອມສຳລັບປີ 2027...
+      </p>
+
+      <!-- Circular Percentage Gauge -->
+      <div class="relative w-40 h-40 mx-auto mb-6 flex items-center justify-center">
+        <svg class="w-40 h-40" viewBox="0 0 140 140">
+          <defs>
+            <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="50%" stop-color="#ff4d94" />
+              <stop offset="100%" stop-color="#ffd700" />
+            </linearGradient>
+          </defs>
+          <!-- Track -->
+          <circle cx="70" cy="70" r="58" stroke="rgba(255,255,255,0.12)" stroke-width="10" fill="none" />
+          <!-- Active Ring -->
+          <circle id="progress-circle" class="progress-ring-circle" cx="70" cy="70" r="58"
+            stroke="url(#progressGrad)" stroke-width="10" stroke-linecap="round" fill="none"
+            stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="percent-text" class="text-4xl font-extrabold text-white tracking-tight" style="font-family: 'Poppins', sans-serif;">
+            1%
+          </span>
+          <span class="text-[11px] text-yellow-300 uppercase tracking-widest mt-0.5">Loading</span>
+        </div>
+      </div>
+
+      <!-- Linear Shimmer Bar -->
+      <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+        <div id="linear-bar" class="h-full rounded-full transition-all duration-100"
+          style="width: 1%; background: linear-gradient(90deg, #00f2fe, #ff4d94, #ffd700);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: POP-UP MODAL ("ເປີດ")
+       ========================================================= -->
+  <section id="stage-popup" class="stage">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-7 sm:p-8 text-center relative border-2 border-yellow-400/40">
+      <div class="tenor-gif-embed" data-postid="9420614802260065528" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/pudgy-penguin-pudgypenguins-pengu-2025-gif-9420614802260065528">Pudgy Penguin GIF</a>from <a href="https://tenor.com/search/pudgy-gifs">Pudgy GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-yellow-400/20 text-yellow-300 border border-yellow-300/30 mb-3">
+        ✨ ສະບາຍດີປີ 2027 ✨
+      </span>
+
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2 leading-snug">
+        ມີສີ່ງໃດຄີດຮອດໃນປີ2026ຫຼືບໍ່!
+      </h2>
+      <p class="text-sm text-purple-100/90 mb-7 leading-relaxed">
+        ກົດປຸ່ມ <span class="text-yellow-300 font-bold">"ເປີດ"</span> ດ້ານລຸ່ມນີ້
+      </p>
+
+      <button id="open-gift-btn" onclick="openCelebration()"
+        class="btn-glow w-full py-4 px-8 rounded-2xl text-gray-950 font-extrabold text-xl tracking-wide flex items-center justify-center gap-3 cursor-pointer">
+        <span>ເປີດ</span>
+        <span class="text-2xl"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: TENOR GIF 1 + HAPPY NEW YEAR + TYPEWRITER + "ໄປຕໍ່"
+       ========================================================= -->
+  <section id="stage-greeting" class="stage">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 text-center relative max-h-[92vh] overflow-y-auto">
+      <!-- Tenor GIF #1 -->
+      <div class="tenor-gif-embed" data-postid="24483564" data-share-method="host" data-aspect-ratio="0.959375" data-width="100%"><a href="https://tenor.com/view/boba-gif-24483564">Boba Sticker</a>from <a href="https://tenor.com/search/boba-stickers">Boba Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+      <!-- Glowing Title -->
+      <h1 class="text-3xl sm:text-4xl font-extrabold shimmer-text mb-1 tracking-tight"
+        style="font-family: 'Poppins', 'Noto Sans Lao', sans-serif;">
+        Happy New Year 2027!
+      </h1>
+      <p class="text-sm font-semibold text-yellow-300 mb-4">
+        🎊 ສະບາຍດີປີໃໝ່ 2027 🎊
+      </p>
+
+      <!-- Typewriter Blessing Box -->
+      <div class="bg-black/30 border border-white/15 rounded-2xl p-4 sm:p-5 text-left mb-6 min-h-[145px] shadow-inner">
+        <p id="typewriter-text" class="text-sm sm:text-base text-white/95 leading-relaxed typing-cursor"></p>
+      </div>
+
+      <!-- Next Button ("ໄປຕໍ່") -->
+      <div id="next-btn-wrapper" class="opacity-0 pointer-events-none transition-all duration-700 transform translate-y-3">
+        <button onclick="goToFinalBlessing()"
+          class="btn-next w-full py-3.5 px-6 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-2 cursor-pointer">
+          <span>ໄປຕໍ່</span>
+          <span class="text-xl"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 4: TENOR GIF 2 + "ຂໍໃຫ້ໂຊກດີກັບປີໃຫມ່"
+       ========================================================= -->
+  <section id="stage-final" class="stage">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 text-center relative border-2 border-pink-400/35">
+      <!-- Floating Top Badges -->
+      <div class="flex justify-center gap-2 mb-3 text-2xl">
+        <span class="float-slow" style="animation-delay: 0s;">🍀</span>
+        <span class="float-slow" style="animation-delay: 0.4s;">💖</span>
+        <span class="float-slow" style="animation-delay: 0.8s;">🌟</span>
+        <span class="float-slow" style="animation-delay: 1.2s;">🥂</span>
+      </div>
+
+      <!-- Tenor GIF #2 -->
+     <div class="tenor-gif-embed" data-postid="25678540" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/cute-gif-25678540">Cute Sticker</a>from <a href="https://tenor.com/search/cute-stickers">Cute Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+      <!-- Big Festive Blessing -->
+      <h2 class="text-3xl sm:text-4xl font-extrabold shimmer-text leading-snug mb-3">
+        ຂໍໃຫ້ໂຊກດີກັບປີໃໝ່!
+      </h2>
+
+      <p class="text-base sm:text-lg font-semibold text-pink-200 mb-3">
+        ✨ Happy & Lucky New Year 2027 ✨
+      </p>
+
+      <p class="text-sm text-purple-100/90 leading-relaxed mb-6">
+        ຂໍໃຫ້ທຸກໆວັນໃນປີ 2027 ເຕັມໄປດ້ວຍຮອຍຍິ້ມ, ຄວາມຮັກ, ໂຊກລາບເງິນທອງໄຫຼມາເທມາ ແລະ ສົມຫວັງໃນທຸກສິ່ງທີ່ຕັ້ງໃຈໄວ້ເດີ້! 🥳🎉
+      </p>
+
+      <!-- Interactive Hint & Replay -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+        <button onclick="burstCenterFireworks()"
+          class="btn-glow w-full sm:w-auto py-3 px-6 rounded-2xl text-gray-950 font-extrabold text-base cursor-pointer">
+          ຈູດພຸສະຫຼອງ 🎆
+        </button>
+        <button onclick="replayAll()"
+          class="w-full sm:w-auto py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition cursor-pointer">
+          ເບິ່ງອີກຄັ້ງ 🔄
+        </button>
+      </div>
+
+      <p class="text-[11px] text-white/50 mt-4">
+        * ແຕະບ່ອນໃດກໍໄດ້ເທິງໜ້າຈໍເພື່ອຈູດພຸດອກໄມ້ໄຟ ✨
+      </p>
+    </div>
+  </section>
+
+  <script>
+    /* =========================================================
+       1. RELIABLE TENOR GIF LOADER & ANIMATED SVG FALLBACK
+       ========================================================= */
+    // Curated working Tenor GIF URLs with multi-step fallback to rich animated SVG art
+    const TENOR_URLS = {
+      celebrate: [
+        "https://media1.tenor.com/m/f16n0b0_6bAAAAAC/happy-new-year-fireworks.gif",
+        "https://media1.tenor.com/m/0y3k6z8_6bAAAAAC/fireworks-new-year.gif",
+        "https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif"
+      ],
+      luck: [
+        "https://media1.tenor.com/m/4j2k2z0_6bAAAAAC/good-luck-cute.gif",
+        "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+      ]
+    };
+
+    function handleGifFallback(imgEl, type) {
+      const attempt = parseInt(imgEl.dataset.attempt || "0", 10);
+      const list = TENOR_URLS[type] || [];
+      if (attempt < list.length) {
+        imgEl.dataset.attempt = attempt + 1;
+        imgEl.src = list[attempt];
+        return;
+      }
+
+      // If offline or blocked, render a vibrant animated SVG celebration sticker
+      const container = imgEl.parentElement;
+      if (type === 'celebrate') {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 p-3">
+            <svg viewBox="0 0 120 120" class="w-28 h-28">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="6 6">
+                <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="8s" repeatCount="indefinite"/>
+              </circle>
+              <text x="60" y="56" text-anchor="middle" font-size="38">🥳</text>
+              <text x="60" y="86" text-anchor="middle" fill="#ffd700" font-size="15" font-weight="bold" font-family="Poppins, sans-serif">2027 🎉</text>
+            </svg>
+          </div>`;
+      } else {
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-pink-900 via-rose-800 to-amber-800 p-3">
+            <svg viewBox="0 0 120 120" class="w-28 h-28">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#00f2fe" stroke-width="2.5" stroke-dasharray="8 5">
+                <animateTransform attributeName="transform" type="rotate" from="360 60 60" to="0 60 60" dur="7s" repeatCount="indefinite"/>
+              </circle>
+              <text x="60" y="58" text-anchor="middle" font-size="40">🍀</text>
+              <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold" font-family="Noto Sans Lao, sans-serif">ໂຊກດີ 2027 ✨</text>
+            </svg>
+          </div>`;
+      }
+    }
+
+    /* =========================================================
+       2. WEB AUDIO API FESTIVE MUSIC SYNTHESIZER (NO EXTERNAL MP3 NEEDED)
+       ========================================================= */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let melodyTimer = null;
+
+    // Upbeat Celebratory New Year Melody ("Auld Lang Syne" + Festive Chimes)
+    const MELODY_NOTES = [
+      { f: 261.63, d: 0.35 }, // C4
+      { f: 349.23, d: 0.55 }, // F4
+      { f: 349.23, d: 0.25 }, // F4
+      { f: 349.23, d: 0.40 }, // F4
+      { f: 440.00, d: 0.45 }, // A4
+      { f: 392.00, d: 0.50 }, // G4
+      { f: 349.23, d: 0.28 }, // F4
+      { f: 392.00, d: 0.45 }, // G4
+      { f: 440.00, d: 0.45 }, // A4
+      { f: 349.23, d: 0.45 }, // F4
+      { f: 349.23, d: 0.35 }, // F4
+      { f: 440.00, d: 0.40 }, // A4
+      { f: 523.25, d: 0.45 }, // C5
+      { f: 587.33, d: 0.85 }, // D5
+      { f: 0,      d: 0.25 }, // Rest
+      { f: 587.33, d: 0.38 }, // D5
+      { f: 523.25, d: 0.55 }, // C5
+      { f: 440.00, d: 0.30 }, // A4
+      { f: 440.00, d: 0.40 }, // A4
+      { f: 349.23, d: 0.45 }, // F4
+      { f: 392.00, d: 0.55 }, // G4
+      { f: 349.23, d: 0.30 }, // F4
+      { f: 392.00, d: 0.45 }, // G4
+      { f: 440.00, d: 0.45 }, // A4
+      { f: 349.23, d: 0.45 }, // F4
+      { f: 293.66, d: 0.35 }, // D4
+      { f: 293.66, d: 0.35 }, // D4
+      { f: 261.63, d: 0.45 }, // C4
+      { f: 349.23, d: 0.90 }, // F4
+      { f: 0,      d: 0.45 }  // Rest
+    ];
+
+    let noteIndex = 0;
+
+    function playBellNote(freq, duration) {
+      if (!audioCtx || freq === 0) return;
+      const now = audioCtx.currentTime;
+
+      // Main warm bell oscillator
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = 'triangle';
+      osc2.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now); // Octave shimmer
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.16, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 1.35);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration * 1.4);
+      osc2.stop(now + duration * 1.4);
+    }
+
+    function scheduleNextNote() {
+      if (!isMusicPlaying) return;
+      const note = MELODY_NOTES[noteIndex];
+      playBellNote(note.f, note.d);
+      noteIndex = (noteIndex + 1) % MELODY_NOTES.length;
+      melodyTimer = setTimeout(scheduleNextNote, note.d * 1000);
+    }
+
+    const bgMusic = document.getElementById('bg-music');
+        isMusicPlaying = false;
+
+function startMusic() {
+    bgMusic.volume = 0.8;
+    bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        updateMusicUI();
+    }).catch(err => console.log("Audio play error:", err));
+}
+
+function toggleMusic() {
+    if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+    } else {
+        bgMusic.play();
+        isMusicPlaying = true;
+    }
+    updateMusicUI();
+}
+
+    function updateMusicUI() {
+      const btn = document.getElementById('music-toggle');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      btn.classList.remove('hidden');
+      if (isMusicPlaying) {
+        icon.textContent = '🔊';
+        label.textContent = 'ກຳລັງຫຼິ້ນເພງ';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'ປິດສຽງ';
+      }
+    }
+
+    /* =========================================================
+       3. STAGE 1: LOADING ANIMATION (1% -> 100%)
+       ========================================================= */
+    const LOADING_MESSAGES = [
+      { max: 25, text: "ກຳລັງກຽມຄວາມພ້ອມສຳລັບປີ 2027..." },
+      { max: 55, text: "ກຳລັງຮວບຮວມຄວາມສຸກ ແລະ ຮອຍຍິ້ມ..." },
+      { max: 85, text: "ກຳລັງເຂົ້າສູ່ຄວາມໂຊກດີ..." },
+      { max: 100, text: "ພ້ອມແລ້ວ! ຍິນດີຕ້ອນຮັບສູ່ປີ 2027 ✨" }
+    ];
+
+    function runLoader() {
+      let current = 1;
+      const circle = document.getElementById('progress-circle');
+      const percentText = document.getElementById('percent-text');
+      const linearBar = document.getElementById('linear-bar');
+      const statusText = document.getElementById('loading-status');
+      const circumference = 2 * Math.PI * 58; // 364.42
+
+      const interval = setInterval(() => {
+        // Smooth variable speed for natural feel
+        const step = current < 70 ? 2 : 1;
+        current = Math.min(100, current + step);
+
+        const offset = circumference - (current / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+        percentText.textContent = current + '%';
+        linearBar.style.width = current + '%';
+
+        const msgObj = LOADING_MESSAGES.find(m => current <= m.max);
+        if (msgObj) statusText.textContent = msgObj.text;
+
+        if (current >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            switchStage('stage-loading', 'stage-popup');
+            launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.3);
+          }, 550);
+        }
+      }, 42);
+    }
+
+    /* =========================================================
+       4. STAGE NAVIGATION & TYPEWRITER ANIMATION
+       ========================================================= */
+    function switchStage(fromId, toId) {
+      document.getElementById(fromId).classList.remove('active');
+      setTimeout(() => {
+        document.getElementById(toId).classList.add('active');
+      }, 150);
+    }
+
+    const BLESSING_MESSAGE =
+      "happy new year 2027! ກໍ່ຢູ່ນຳກັນມາ3ປີແລ້ວມີທັ້ງຄົນໃຫມ່ແລະເກົ່າທີຢູ່ໃນປີສຸດທ້າຍນີ້ຂໍອວຍພອນໃຫ້ທຸກຄົນໂຊກດີແລະເຂົ້າສູ່ໃນໄວກຳລັງເຕີບໂຕໄປພະເຊີນສັ່ງຄົມຈີ່ງໃຫ້ທຸກຄົນຕັ້ງໃຈຮ່ຳຮຽນເພື່ອຈະໄດ້ການງານທີດີຂໍໃຫ້ໂລກໃຈດີນຳທຸກຄົນ";
+
+    let typingTimer = null;
+
+    function startTypewriter() {
+      const target = document.getElementById('typewriter-text');
+      const nextWrapper = document.getElementById('next-btn-wrapper');
+      target.textContent = "";
+      target.classList.add('typing-cursor');
+      nextWrapper.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+
+      // Use Array.from to safely handle Lao combining vowels/tone marks & emojis
+      const chars = Array.from(BLESSING_MESSAGE);
+      let idx = 0;
+
+      clearInterval(typingTimer);
+      typingTimer = setInterval(() => {
+        if (idx < chars.length) {
+          target.textContent += chars[idx];
+          idx++;
+        } else {
+          clearInterval(typingTimer);
+          target.classList.remove('typing-cursor');
+          // Reveal "ໄປຕໍ່" button smoothly
+          nextWrapper.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        }
+      }, 38);
+    }
+
+    let celebrationStarted = false;
+    let emojiSpawner = null;
+
+    function openCelebration() {
+      startMusic();
+      switchStage('stage-popup', 'stage-greeting');
+      burstCenterFireworks();
+
+      if (!celebrationStarted) {
+        celebrationStarted = true;
+        startAutoFireworks();
+        startFloatingEmojis();
+      }
+
+      setTimeout(() => {
+        startTypewriter();
+      }, 450);
+    }
+
+    function goToFinalBlessing() {
+      switchStage('stage-greeting', 'stage-final');
+      burstCenterFireworks();
+      setTimeout(burstCenterFireworks, 400);
+    }
+
+    function replayAll() {
+      clearInterval(typingTimer);
+      switchStage('stage-final', 'stage-loading');
+      setTimeout(runLoader, 300);
+    }
+
+    /* =========================================================
+       5. FLOATING EMOJI CONFETTI GENERATOR
+       ========================================================= */
+    const EMOJI_SET = ['🎉', '✨', '🎆', '🍀', '💖', '🌟', '🥳', '🎊'];
+
+    function startFloatingEmojis() {
+      clearInterval(emojiSpawner);
+      emojiSpawner = setInterval(() => {
+        const el = document.createElement('div');
+        el.className = 'floating-emoji';
+        el.textContent = EMOJI_SET[Math.floor(Math.random() * EMOJI_SET.length)];
+        el.style.left = Math.random() * 94 + 'vw';
+        const duration = 5 + Math.random() * 4;
+        el.style.animationDuration = duration + 's';
+        el.style.fontSize = (1.1 + Math.random() * 0.9) + 'rem';
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, duration * 1000);
+      }, 650);
+    }
+
+    /* =========================================================
+       6. INTERACTIVE HTML5 CANVAS FIREWORKS & SPARKLES
+       ========================================================= */
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let autoFireworkInterval = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const COLORS = ['#ffd700', '#ff4d94', '#00f2fe', '#a855f7', '#4ade80', '#fb923c', '#ffffff'];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.5 + 1.5;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.018 + 0.012;
+        this.size = Math.random() * 3 + 1.5;
+        this.gravity = 0.065;
+      }
+
+      update() {
+        this.vx *= 0.98;
+        this.vy *= 0.98;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function launchFirework(x, y) {
+      const baseColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const count = 48;
+      for (let i = 0; i < count; i++) {
+        const c = i % 3 === 0 ? '#ffffff' : baseColor;
+        particles.push(new Particle(x, y, c));
+      }
+    }
+
+    function burstCenterFireworks() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      launchFirework(w * 0.25, h * 0.3);
+      setTimeout(() => launchFirework(w * 0.75, h * 0.28), 180);
+      setTimeout(() => launchFirework(w * 0.5, h * 0.22), 340);
+    }
+
+    function startAutoFireworks() {
+      clearInterval(autoFireworkInterval);
+      autoFireworkInterval = setInterval(() => {
+        const x = Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1;
+        const y = Math.random() * window.innerHeight * 0.45 + window.innerHeight * 0.1;
+        launchFirework(x, y);
+      }, 1300);
+    }
+
+    // Tap/Click anywhere to launch fireworks
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.tagName !== 'BUTTON') {
+        launchFirework(e.clientX, e.clientY);
+      }
+    });
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+
+    // Start everything on window load
+    window.onload = function () {
+      animateCanvas();
+      runLoader();
+    };
+  </script>
+</body>
+</html>
